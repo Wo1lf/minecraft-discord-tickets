@@ -1,0 +1,143 @@
+{
+  "panel": {
+    "title": "🎟️ Assistenza",
+    "description": "🇮🇹 Seleziona Italiano per aprire un ticket.\n🇬🇧 Select English to open a ticket.",
+    "languagePlaceholder": "🌐 Seleziona una lingua / Choose a language",
+    "languageItDescription": "Assistenza e categorie in italiano",
+    "languageEnDescription": "Support and categories in English",
+    "categoriesTitle": "🎟️ Seleziona una categoria",
+    "categoriesDescription": "Scegli la categoria più adatta alla tua richiesta.",
+    "categoriesLabel": "Categorie",
+    "categoryPlaceholder": "🎟️ Seleziona il tipo di ticket..."
+  },
+  "buttons": {
+    "claim": "Prendi in carico",
+    "transcript": "Transcript",
+    "close": "Chiudi",
+    "reopen": "Riapri",
+    "delete": "Elimina",
+    "confirmDelete": "Sì, elimina",
+    "cancelDelete": "Annulla"
+  },
+  "messages": {
+    "manageGuild": "⛔ Serve il permesso Gestisci server.",
+    "setupOk": "✅ Sistema pronto!\nRuolo staff: <@&{roleId}>\nCategoria: {category}\nLog: <#{logsId}>\n\nAssegna il ruolo allo staff, poi pubblica il pannello con **/ticket-panel** in un canale pubblico.",
+    "setupFirst": "Prima esegui **/ticket-setup**.",
+    "textChannelRequired": "Serve un canale di testo.",
+    "panelSent": "✅ Pannello pubblicato in <#{channelId}>. [Vai al messaggio]({url})",
+    "categoryUnavailable": "Categoria non più disponibile. Chiedi di aggiornare il pannello.",
+    "alreadyOpening": "⏳ Stai già aprendo un ticket.",
+    "alreadyOpen": "Hai già un ticket aperto: <#{channelId}>.",
+    "staffNotConfigured": "⚠️ Nessun ruolo staff valido: un amministratore deve configurare **/ticket-setup**.",
+    "welcome": "Benvenuto <@{ownerId}>!\n\n{question}\n\nUn membro dello staff ti risponderà qui. Usa **Chiudi** quando hai risolto.",
+    "status": "Stato",
+    "open": "🟢 Aperto",
+    "closed": "🔒 Chiuso",
+    "requestedBy": "Richiesto da",
+    "ticketOpened": "✅ Ticket aperto: <#{channelId}>",
+    "notTicket": "Questo canale non è un ticket gestito dal bot.",
+    "staffOnlyClaim": "⛔ Solo lo staff può prendere in carico il ticket.",
+    "ticketIsClosed": "Il ticket è chiuso.",
+    "alreadyClaimed": "Già assegnato a <@{userId}>.",
+    "claimedPublic": "🙋 Ticket preso in carico da <@{userId}>.",
+    "releasedPublic": "🔁 Ticket rilasciato da <@{userId}>.",
+    "claimed": "✅ Ticket preso in carico.",
+    "released": "✅ Ticket rilasciato.",
+    "unknownUser": "Utente sconosciuto",
+    "attachment": "Allegato",
+    "transcriptChannel": "Canale",
+    "transcriptCreated": "Creato",
+    "transcriptOwner": "Proprietario ID",
+    "transcriptMessages": "Messaggi esportati",
+    "transcriptLimit": "limite: {max}",
+    "transcriptEmpty": "Nessun messaggio.",
+    "transcriptFootnote": "I link agli allegati dipendono dalla disponibilità su Discord.",
+    "logTitle": "🔒 Ticket chiuso",
+    "logCategory": "Categoria",
+    "logUser": "Utente",
+    "logClosedBy": "Chiuso da",
+    "logTicket": "Ticket",
+    "logSavedMessages": "Messaggi salvati",
+    "closeDenied": "⛔ Non puoi chiudere questo ticket.",
+    "alreadyClosed": "Il ticket è già chiuso.",
+    "busy": "⏳ Operazione già in corso.",
+    "closedPublic": "🔒 Ticket chiuso da <@{userId}>. Il transcript è stato archiviato.",
+    "closedAck": "✅ Ticket chiuso. Lo staff può riaprirlo o eliminarlo.",
+    "staffOnlyReopen": "⛔ Solo lo staff può riaprire il ticket.",
+    "notClosed": "Il ticket non è chiuso.",
+    "reopenedPublic": "🔓 Ticket riaperto da <@{userId}>.",
+    "reopened": "✅ Ticket riaperto.",
+    "transcriptDenied": "⛔ Non puoi esportare questo ticket.",
+    "transcriptTooBig": "Transcript salvato sul VPS, ma troppo grande per inviarlo su Discord.",
+    "transcriptReady": "📄 Transcript pronto ({count} messaggi):",
+    "staffOnlyParticipants": "⛔ Solo lo staff può gestire i partecipanti.",
+    "mustReopen": "Riapri il ticket prima di modificare i partecipanti.",
+    "invalidParticipant": "Non puoi modificare il proprietario o aggiungere bot.",
+    "participantExists": "Utente già presente.",
+    "participantMissing": "Utente non tra i partecipanti aggiunti.",
+    "participantAdded": "➕ Aggiunto <@{userId}> al ticket.",
+    "participantRemoved": "➖ Rimosso <@{userId}> dal ticket.",
+    "participantUpdated": "✅ Partecipanti aggiornati.",
+    "staffOnlyRename": "⛔ Solo lo staff può rinominare un ticket.",
+    "renamed": "✅ Nome aggiornato: **{name}**",
+    "staffOnlyDelete": "⛔ Solo lo staff può eliminare ticket.",
+    "closeFirst": "Prima devi chiudere il ticket.",
+    "deletePrompt": "⚠️ **Confermi la cancellazione definitiva del canale?** Il transcript rimane salvato sul VPS.",
+    "deleteConfirmed": "✅ Ticket eliminato. Transcript disponibile sul VPS.",
+    "deleteCancelled": "❎ Eliminazione annullata.",
+    "deleteNeedsClosed": "Il ticket deve essere chiuso.",
+    "accessDenied": "⛔ Accesso negato.",
+    "infoText": "🎟️ **{category}**\nStato: **{status}**\nCreato da: <@{ownerId}>\nIn carico: {claimedBy}\nAperto: {createdAt}\nLingua: **{language}**",
+    "nobody": "nessuno",
+    "languageDenied": "⛔ Solo il proprietario o lo staff può cambiare lingua.",
+    "languageChanged": "🌐 Lingua del ticket impostata su **{language}**. I nuovi messaggi e pulsanti saranno in questa lingua.",
+    "generalError": "❌ Operazione non riuscita. Controlla i permessi del bot e i log sul VPS."
+  },
+  "categories": {
+    "segnalazioni": {
+      "label": "Segnala Giocatore/Bug",
+      "description": "Segnalazioni di utenti o problemi tecnici",
+      "openingQuestion": "Descrivi il problema e aggiungi eventuali prove o screenshot."
+    },
+    "supporto": {
+      "label": "Supporto Generale",
+      "description": "Dubbi, problemi e richieste di aiuto",
+      "openingQuestion": "Spiega di quale aiuto hai bisogno."
+    },
+    "store": {
+      "label": "Store",
+      "description": "Acquisti, pagamenti e rank",
+      "openingQuestion": "Indica il problema relativo all'acquisto, senza condividere password o dati della carta."
+    },
+    "premi": {
+      "label": "Giveaway/Premi",
+      "description": "Riscatto premi e giveaway",
+      "openingQuestion": "Quale premio devi ricevere? Indica il giveaway o l'evento."
+    },
+    "headstaff": {
+      "label": "Head Staff",
+      "description": "Richieste riservate alla direzione",
+      "openingQuestion": "Descrivi la richiesta riservata. Questa categoria può avere un ruolo staff separato."
+    },
+    "candidature": {
+      "label": "Altro/Candidature",
+      "description": "Candidature e altre richieste",
+      "openingQuestion": "Presentati e spiega il motivo del ticket."
+    },
+    "unban": {
+      "label": "Unban",
+      "description": "Richiedi una revisione del ban",
+      "openingQuestion": "Indica nickname Minecraft, data e motivo del ban; spiega perché chiedi una revisione."
+    },
+    "unmute": {
+      "label": "Unmute",
+      "description": "Richiedi una revisione del mute",
+      "openingQuestion": "Indica nickname Minecraft e motivo del mute."
+    },
+    "password": {
+      "label": "Reset Password",
+      "description": "Recupero accesso al server",
+      "openingQuestion": "Indica solo il tuo nickname. NON inviare password, codici di accesso o token."
+    }
+  }
+}

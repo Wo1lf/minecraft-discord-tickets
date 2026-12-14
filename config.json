@@ -1,0 +1,103 @@
+{
+  "brand": "My Server",
+  "panel": {
+    "title": "🎟️ Sistema Ticket",
+    "description": "Seleziona la categoria per aprire un ticket. Un membro dello staff ti risponderà appena possibile.",
+    "footer": "My Server • Support",
+    "color": "#8B5CF6",
+    "imageUrl": "",
+    "thumbnailUrl": ""
+  },
+  "settings": {
+    "defaultStaffRoleIds": [],
+    "defaultParentCategoryId": "",
+    "logsChannelId": "",
+    "maxOpenTicketsPerUser": 1,
+    "mentionStaffOnOpen": true,
+    "ticketPrefix": "ticket",
+    "transcriptMaxMessages": 2000
+  },
+  "categories": [
+    {
+      "key": "segnalazioni",
+      "emoji": "📌",
+      "label": "Segnala Giocatore/Bug",
+      "description": "Segnalazioni di utenti o problemi tecnici",
+      "openingQuestion": "Descrivi il problema e aggiungi eventuali prove o screenshot.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "supporto",
+      "emoji": "🆘",
+      "label": "Supporto Generale",
+      "description": "Dubbi, problemi e richieste di aiuto",
+      "openingQuestion": "Spiega di quale aiuto hai bisogno.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "store",
+      "emoji": "🛒",
+      "label": "Store",
+      "description": "Acquisti, pagamenti e rank",
+      "openingQuestion": "Indica il problema relativo all'acquisto, senza condividere password o dati della carta.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "premi",
+      "emoji": "🎁",
+      "label": "Giveaway/Premi",
+      "description": "Riscatto premi e giveaway",
+      "openingQuestion": "Quale premio devi ricevere? Indica il giveaway o l'evento.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "headstaff",
+      "emoji": "👑",
+      "label": "Head Staff",
+      "description": "Richieste riservate alla direzione",
+      "openingQuestion": "Descrivi la richiesta riservata. Questa categoria può avere un ruolo staff separato.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "candidature",
+      "emoji": "❓",
+      "label": "Altro/Candidature",
+      "description": "Candidature e altre richieste",
+      "openingQuestion": "Presentati e spiega il motivo del ticket.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "unban",
+      "emoji": "🔓",
+      "label": "Unban",
+      "description": "Richiedi una revisione del ban",
+      "openingQuestion": "Indica nickname Minecraft, data e motivo del ban; spiega perché chiedi una revisione.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "unmute",
+      "emoji": "🔊",
+      "label": "Unmute",
+      "description": "Richiedi una revisione del mute",
+      "openingQuestion": "Indica nickname Minecraft e motivo del mute.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    },
+    {
+      "key": "password",
+      "emoji": "🔑",
+      "label": "Reset Password",
+      "description": "Recupero accesso al server",
+      "openingQuestion": "Indica solo il tuo nickname. NON inviare password, codici di accesso o token.",
+      "parentCategoryId": "",
+      "staffRoleIds": []
+    }
+  ]
+}

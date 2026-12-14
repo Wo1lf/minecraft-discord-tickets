@@ -1,0 +1,19 @@
+{
+  "name": "minecraft-discord-tickets",
+  "version": "1.1.2",
+  "private": true,
+  "description": "Bilingual Discord ticket bot with an optional Minecraft bridge",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "check": "node --check src/index.js && node --check src/i18n.js && node --check src/store.js && node scripts/validate.js && node tests/locales.test.js && node tests/flow.test.js && node tests/bridge.test.js"
+  },
+  "engines": {
+    "node": ">=24.17.0"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1",
+    "dotenv": "16.6.1"
+  },
+  "license": "MIT"
+}
