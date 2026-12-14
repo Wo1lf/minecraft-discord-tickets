@@ -1,14 +1,14 @@
 'use strict';
-// Un ticket solo, in tre posti: Discord, gioco e sito. Qui si allineano i canali di Discord con i ticket del gioco
-// (il sito legge gli stessi). Non usa discord.js: riceve le funzioni.
+// One ticket, three places: Discord, game and website. This keeps the Discord channels aligned with the game tickets
+// (the website reads the same ones). It does not use discord.js: the functions it needs are passed in.
 const crypto = require('node:crypto');
 
-// in gioco le categorie sono quattro: il nome di quella di Discord va nel primo messaggio
+// the game has four categories: the Discord category name goes into the first message
 const TO_GAME = { segnalazioni: 'player', store: 'shop' };
 const FROM_GAME = { player: 'segnalazioni', bug: 'segnalazioni', shop: 'store', other: 'supporto' };
 const MAX = 400;
 const MAX_PARTS = 5;
-// controlli, il simbolo dei colori di Minecraft e i separatori di riga Unicode
+// control characters, the Minecraft color symbol and the Unicode line separators
 const HIDDEN = new RegExp('[' + [[0, 31], [127, 159], [167, 167], [0x2028, 0x2029]]
   .map(range => range.map(code => '\\u' + code.toString(16).padStart(4, '0')).join('-')).join('') + ']+', 'g');
 
@@ -16,7 +16,7 @@ function clean(text) {
   return String(text).replace(HIDDEN, ' ').trim();
 }
 
-// il gioco accetta messaggi corti: quelli lunghi arrivano a pezzi, tagliati tra le parole
+// the game accepts short messages: long ones arrive in pieces, cut between words
 function split(text) {
   const parts = [];
   let rest = text;
@@ -30,7 +30,7 @@ function split(text) {
   return parts.filter(Boolean);
 }
 
-// chi non ha collegato Minecraft compare col nome Discord e un identificativo sempre uguale, che in gioco non esiste
+// who has not linked Minecraft shows up with the Discord name and a stable id that does not exist in game
 function external(discordId, name) {
   const h = crypto.createHash('sha256').update(`discord:${discordId}`).digest('hex');
   return {
@@ -40,11 +40,11 @@ function external(discordId, name) {
 }
 
 function createBridge({ game, discord, records }) {
-  // messaggi partiti da Discord: nel canale ci sono già
+  // messages that came from Discord: they are already in the channel
   const echoes = [];
   const echo = (ticket, author, text) => `${ticket}|${author}|${text}`;
   let chain = Promise.resolve();
-  // una cosa alla volta, così niente canali o messaggi doppi
+  // one thing at a time, so no duplicate channels or messages
   const queue = task => {
     const run = chain.then(task);
     chain = run.catch(() => {});
@@ -60,8 +60,8 @@ function createBridge({ game, discord, records }) {
       else await discord.entry(channelId, entry);
       records.update(channelId, { gameSent: index + 1 });
     }
-    // il file del gioco si aggiorna con un paio di secondi di ritardo: se è più vecchio di quello che abbiamo
-    // appena fatto da Discord, il suo stato non va preso per un cambiamento
+    // the game file is updated a couple of seconds late: if it is older than what we have just done
+    // from Discord, its status must not be taken as a change
     if ((ticket.updatedAt || 0) < (records.get(channelId).gameAt || 0)) return;
     const before = records.get(channelId).gameStatus || 'open';
     if (before === ticket.status) return;
@@ -75,7 +75,7 @@ function createBridge({ game, discord, records }) {
     records.update(channelId, { gameStatus: ticket.status });
   }
 
-  // il ticket nasce in gioco appena nasce il canale; se il gioco non risponde si riprova al giro dopo
+  // the game ticket is created with the channel; if the game does not answer, retry on the next round
   async function open(channelId) {
     const record = records.get(channelId);
     if (!record || record.status !== 'open' || record.game || record.gameRefused) return null;
@@ -84,7 +84,7 @@ function createBridge({ game, discord, records }) {
     let actor = identity(record.ownerId, record.ownerName);
     let answer = await game.act(actor, 'create', request);
     if (!answer.ok && answer.code === 'forbidden') {
-      // in gioco lo staff non apre ticket: il suo di Discord passa col nome Discord
+      // staff cannot open tickets in game: their Discord ticket goes through with the Discord name
       actor = external(record.ownerId, record.ownerName);
       answer = await game.act(actor, 'create', request);
     }
@@ -116,11 +116,11 @@ function createBridge({ game, discord, records }) {
     }
   }
 
-  // who: { name, staff } di chi scrive o preme il pulsante su Discord
+  // who: { name, staff } of whoever writes or presses the button on Discord
   function speaker(record, discordId, who) {
     if (discordId === record.ownerId) return { actor: record.ownerActor };
     if (who.staff) return { actor: { ...identity(discordId, who.name), discordStaff: true } };
-    // un partecipante aggiunto al canale: il testo arriva col suo nome davanti
+    // a participant added to the channel: the text arrives with their name in front
     return { actor: record.ownerActor, prefix: `(${clean(who.name)}) ` };
   }
 
@@ -145,7 +145,7 @@ function createBridge({ game, discord, records }) {
     return { ok: true };
   }
 
-  // kind: claim, release, close, reopen — dopo che su Discord è già stato fatto
+  // kind: claim, release, close, reopen — after it has already been done on Discord
   async function action(channelId, discordId, kind, who) {
     const record = records.get(channelId);
     if (!record?.game) return null;
