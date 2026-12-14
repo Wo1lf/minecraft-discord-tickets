@@ -1,6 +1,6 @@
 'use strict';
-// I ticket del gioco: si leggono dal file scritto dal server Minecraft e si scrive chiamando la sua API,
-// con richieste firmate HMAC. Il collegamento Discord-Minecraft sta in due file .properties.
+// Game tickets: read from the file written by the Minecraft server, written by calling its API
+// with HMAC signed requests. The Discord-Minecraft link lives in two .properties files.
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 
@@ -29,7 +29,7 @@ function createGame({ ticketsFile, secretFile, url, linksFile, playersFile }) {
     discordOf(uuid) {
       return properties(linksFile).get(`mc.${uuid}`) || null;
     },
-    // risponde { ok, code, ticket, status }: code dice perché il gioco ha rifiutato
+    // answers { ok, code, ticket, status }: code says why the game refused
     async act(actor, action, fields) {
       try {
         const body = JSON.stringify({ actor, action, ...fields });

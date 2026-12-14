@@ -24,7 +24,7 @@ const slug = s => String(s || 'utente').toLowerCase().normalize('NFKD').replace(
 const getCategory = key => cfg().categories.find(c => c.key === key);
 const rolesFor = c => [...new Set((c?.staffRoleIds?.length ? c.staffRoleIds : cfg().settings.defaultStaffRoleIds || []).filter(x => /^\d{16,22}$/.test(x)))];
 const admin = i => Boolean(i.memberPermissions?.has(PermissionFlagsBits.ManageGuild) || i.memberPermissions?.has(PermissionFlagsBits.Administrator));
-const localeOf = t => normalize(t?.language || 'it'); // I ticket esistenti restano in italiano.
+const localeOf = t => normalize(t?.language || 'it'); // Existing tickets stay in Italian.
 const languageOfInteraction = i => normalize(i.locale);
 const say = (i, key, values = {}) => tr(localeOf(getTicket(i.channelId)), key, values);
 async function staff(i, t) {
@@ -77,7 +77,7 @@ function buttons(status, lang = 'it') {
     new ButtonBuilder().setCustomId('pt:delete').setLabel(buttonText(lang, 'delete')).setEmoji('🗑️').setStyle(ButtonStyle.Danger));
   return [row];
 }
-// Pannello pubblico essenziale: niente categorie in doppia lingua.
+// Minimal public panel: no categories duplicated in two languages.
 function panel() {
   const c = cfg();
   const e = new EmbedBuilder().setColor(color()).setTitle(c.panel.title.slice(0, 220))
@@ -93,8 +93,8 @@ function panel() {
     );
   return { embeds: [e], components: [new ActionRowBuilder().addComponents(select)] };
 }
-// Risposta privata SENZA embed e SENZA testo: solo il menu tradotto.
-// Il pannello pubblico resta immutato quando utenti diversi scelgono lingue diverse.
+// Private reply with NO embed and NO text: only the translated menu.
+// The public panel stays unchanged when different users pick different languages.
 function categoriesPanel(lang) {
   lang = normalize(lang);
   const c = cfg();
@@ -104,7 +104,7 @@ function categoriesPanel(lang) {
       const localized = categoryText(item, lang);
       return { label: localized.label.slice(0, 100), value: item.key, description: localized.description.slice(0, 100), emoji: item.emoji };
     }));
-  // Un solo selettore privato, senza embed o testo ripetuto.
+  // A single private selector, without embed or repeated text.
   return { components: [new ActionRowBuilder().addComponents(select)] };
 }
 async function setup(i) {
@@ -154,7 +154,7 @@ async function create(i, lang = 'it', replacePrompt = false) {
   if (pending.has(key)) return answer(i, tr(lang, 'alreadyOpening'));
   pending.add(key);
   try {
-    // Il secondo menu è privato: aggiorna QUEL messaggio, senza crearne un terzo.
+    // The second menu is private: update THAT message instead of creating a third one.
     if (replacePrompt) await i.deferUpdate();
     else await i.deferReply({ flags: EPHEMERAL });
     const settings = cfg().settings;
@@ -187,10 +187,10 @@ async function create(i, lang = 'it', replacePrompt = false) {
     const pings = settings.mentionStaffOnOpen ? roles : [];
     await ch.send({ content: [`<@${i.user.id}>`, ...pings.map(id => `<@&${id}>`)].join(' '),
       allowedMentions: { users: [i.user.id], roles: pings }, embeds: [embed], components: buttons('open', lang) });
-    // Il ticket è creato: chiudo il menu privato e mostro soltanto il link.
+    // The ticket exists: close the private menu and show only the link.
     const openedText = tr(lang, 'ticketOpened', { channelId: ch.id });
     await answer(i, replacePrompt ? { content: openedText, components: [] } : openedText);
-    // subito anche in gioco e sul sito
+    // right away in game and on the website too
     if (GAME_ON) await bridge.open(ch.id).catch(e => console.warn('[GIOCO]', e.message));
   } finally { pending.delete(key); }
 }
@@ -266,7 +266,7 @@ async function close(i, t) {
     return answer(i, say(i, 'closedAck') + gameNote(mirrored, localeOf(t)));
   } finally { busy.delete(t.channelId); }
 }
-// usata sia dal pulsante di Discord sia dalla chiusura fatta in gioco o sul sito
+// used both by the Discord button and by a close made in game or on the website
 async function finishClose(channel, t, closedById, closedByText, publicText) {
   const exported = await transcript(channel, t);
   for (const id of [t.ownerId, ...t.extraUsers].filter(Boolean)) {
@@ -356,7 +356,7 @@ async function changeLanguage(i, t) {
   const chosen = i.options.getString('scelta') || i.options.getString('choice');
   if (!['it', 'en'].includes(chosen)) return answer(i, say(i, 'generalError'));
   updateTicket(t.channelId, { language: chosen });
-  // I pulsanti presenti nei vecchi messaggi funzionano ancora; questo messaggio ha etichette nuove.
+  // Buttons on old messages still work; this message has the new labels.
   await i.channel.send({ content: tr(chosen, 'languageChanged', { language: displayName(chosen) }), components: buttons(t.status, chosen), allowedMentions: { parse: [] } });
   return answer(i, tr(chosen, 'languageChanged', { language: displayName(chosen) }));
 }
@@ -377,7 +377,7 @@ async function handleCommand(i) {
   if (sub === 'delete') return deletePrompt(i, t);
   if (sub === 'lingua' || sub === 'language') return changeLanguage(i, t);
 }
-// ---- collegamento con i ticket del gioco e del sito ----
+// ---- bridge with game and website tickets ----
 const server = process.env.GAME_SERVER_DIR || path.join(__dirname, '..', 'game');
 const game = createGame({
   ticketsFile: process.env.GAME_TICKETS_FILE || path.join(server, 'tickets.json'),
@@ -469,7 +469,7 @@ bot.on(Events.MessageCreate, async m => {
     if (!result) return;
     if (result.ok) return void await m.react('✅');
     await m.react('⚠️');
-    // la spiegazione una volta sola per persona e canale
+    // explain only once per person and channel
     const key = `${m.channelId}:${m.author.id}:${result.code}`;
     if (warned.has(key)) return;
     warned.add(key);
@@ -507,7 +507,7 @@ bot.on(Events.InteractionCreate, async i => {
       if (!['it', 'en'].includes(lang)) return await answer(i, tr(languageOfInteraction(i), 'generalError'));
       return await i.reply({ ...categoriesPanel(lang), flags: EPHEMERAL });
     }
-    // Compatibilità con i vecchi pannelli della versione 1.0 (pt:choose).
+    // Compatibility with old 1.0 panels (pt:choose).
     if (i.isStringSelectMenu() && (i.customId === 'pt:choose' || i.customId === 'pt:choose:it' || i.customId === 'pt:choose:en'))
       return await create(i, i.customId.endsWith(':en') ? 'en' : 'it', i.customId !== 'pt:choose');
     if (!i.isButton()) return;
